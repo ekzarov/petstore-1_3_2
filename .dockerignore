@@ -3,6 +3,11 @@ docker-compose.override.yml
 docker/tmp
 **/build
 **/target
+**/bin
+**/obj
+**/node_modules
+**/dist
+**/.angular
 **/.classpath
 **/.project
 **/.settings
