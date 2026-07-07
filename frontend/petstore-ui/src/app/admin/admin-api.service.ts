@@ -9,28 +9,28 @@ export class AdminApiService {
 
   getOrders(status?: string): Observable<AdminOrderSummary[]> {
     const query = status ? `?status=${status}` : '';
-    return this.http.get<AdminOrderSummary[]>(`/api/admin/orders${query}`);
+    return this.http.get<AdminOrderSummary[]>(`api/admin/orders${query}`);
   }
 
   getOrder(orderId: string): Observable<AdminOrderDetail> {
-    return this.http.get<AdminOrderDetail>(`/api/admin/orders/${orderId}`);
+    return this.http.get<AdminOrderDetail>(`api/admin/orders/${orderId}`);
   }
 
   approve(orderId: string): Observable<void> {
-    return this.http.post<void>(`/api/admin/orders/${orderId}/approve`, null);
+    return this.http.post<void>(`api/admin/orders/${orderId}/approve`, null);
   }
 
   deny(orderId: string): Observable<void> {
-    return this.http.post<void>(`/api/admin/orders/${orderId}/deny`, null);
+    return this.http.post<void>(`api/admin/orders/${orderId}/deny`, null);
   }
 
   getTransitions(orderId: string): Observable<OrderTransition[]> {
-    return this.http.get<OrderTransition[]>(`/api/admin/orders/${orderId}/transitions`);
+    return this.http.get<OrderTransition[]>(`api/admin/orders/${orderId}/transitions`);
   }
 
   getSalesAnalytics(startDate: string, endDate: string): Observable<AdminSalesAnalytics> {
     return this.http.get<AdminSalesAnalytics>(
-      `/api/admin/analytics/sales?startDate=${encodeURIComponent(startDate)}&endDate=${encodeURIComponent(endDate)}`
+      `api/admin/analytics/sales?startDate=${encodeURIComponent(startDate)}&endDate=${encodeURIComponent(endDate)}`
     );
   }
 }

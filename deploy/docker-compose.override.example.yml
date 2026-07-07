@@ -1,0 +1,23 @@
+# Server-side override for PetStore on legacy-transformation-demo.olsys.dev.
+# Copy to /opt/petstore/docker-compose.override.yml next to .env.
+# Ports bind to 127.0.0.1 only; nginx is the sole public entry point.
+services:
+  petstore-legacy:
+    ports: !override
+      - "127.0.0.1:8081:8080"
+      - "127.0.0.1:4849:4848"
+
+  petstore-sql:
+    ports: !override
+      - "127.0.0.1:14333:1433"
+
+  petstore-new-api:
+    ports: !override
+      - "127.0.0.1:5103:8080"
+
+  petstore-new-ui:
+    build:
+      args:
+        BASE_HREF: /petstore-new/
+    ports: !override
+      - "127.0.0.1:4300:80"

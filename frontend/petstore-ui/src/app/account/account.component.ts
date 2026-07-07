@@ -60,7 +60,7 @@ export class AccountComponent implements OnInit {
   contact: ContactInfo = emptyContact();
 
   ngOnInit(): void {
-    this.http.get<Account>('/api/account').subscribe({
+    this.http.get<Account>('api/account').subscribe({
       next: (account) => {
         this.contact = account.contact ?? emptyContact();
         this.state.set('ready');
@@ -77,7 +77,7 @@ export class AccountComponent implements OnInit {
     this.saving.set(true);
     this.saved.set(false);
     this.error.set(null);
-    this.http.put<Account>('/api/account/contact', this.contact).subscribe({
+    this.http.put<Account>('api/account/contact', this.contact).subscribe({
       next: (account) => {
         this.contact = account.contact ?? this.contact;
         this.saving.set(false);

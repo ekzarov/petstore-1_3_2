@@ -23,12 +23,12 @@ export class IdentityService {
 
   signIn(userId: string, password: string): Observable<SignInResponse> {
     return this.http
-      .post<SignInResponse>('/api/auth/signin', { userId, password })
+      .post<SignInResponse>('api/auth/signin', { userId, password })
       .pipe(tap((response) => this.store(response)));
   }
 
   register(request: RegisterRequest): Observable<Account> {
-    return this.http.post<Account>('/api/account', request);
+    return this.http.post<Account>('api/account', request);
   }
 
   signOut(): void {
