@@ -3,6 +3,7 @@ FROM payara/server-full:5.2021.1
 COPY --chown=payara:payara docker/payara-petstore/init_0_patch_h2_cmp.sh /opt/payara/scripts/init_0_patch_h2_cmp.sh
 COPY --chown=payara:payara docker/payara-petstore/init_0_create_jdbc_resources.sh /opt/payara/scripts/init_0_create_jdbc_resources.sh
 COPY --chown=payara:payara docker/payara-petstore/init_0_create_jms_resources.sh /opt/payara/scripts/init_0_create_jms_resources.sh
+COPY --chown=payara:payara docker/payara-petstore/init_0_create_file_users.sh /opt/payara/scripts/init_0_create_file_users.sh
 COPY --chown=payara:payara docker/payara-petstore/patch_ear_cmp.sh /opt/payara/patch_ear_cmp.sh
 COPY --chown=payara:payara docker/payara-petstore/patch_supplier_xml_validation.sh /opt/payara/patch_supplier_xml_validation.sh
 COPY --chown=payara:payara docker/payara-petstore/patch_tpa_lineitem_utils.sh /opt/payara/patch_tpa_lineitem_utils.sh
@@ -15,6 +16,7 @@ COPY --chown=payara:payara petstoreadmin.ear /opt/payara/deployments/petstoreadm
 RUN chmod +x /opt/payara/scripts/init_0_patch_h2_cmp.sh \
     /opt/payara/scripts/init_0_create_jdbc_resources.sh \
     /opt/payara/scripts/init_0_create_jms_resources.sh \
+    /opt/payara/scripts/init_0_create_file_users.sh \
     /opt/payara/patch_ear_cmp.sh \
     /opt/payara/patch_supplier_xml_validation.sh \
     /opt/payara/patch_tpa_lineitem_utils.sh \
