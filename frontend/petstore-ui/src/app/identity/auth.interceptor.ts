@@ -19,7 +19,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
       if (
         err instanceof HttpErrorResponse &&
         err.status === 401 &&
-        !req.url.includes('/api/auth/')
+        !req.url.includes('api/auth/')
       ) {
         identity.signOut();
         router.navigate(['/signin'], { queryParams: { returnUrl: router.url } });

@@ -8,14 +8,14 @@ export class OrderApiService {
   private readonly http = inject(HttpClient);
 
   placeOrder(request: PlaceOrderRequest): Observable<Order> {
-    return this.http.post<Order>('/api/orders', request);
+    return this.http.post<Order>('api/orders', request);
   }
 
   getOrders(): Observable<OrderSummary[]> {
-    return this.http.get<OrderSummary[]>('/api/orders');
+    return this.http.get<OrderSummary[]>('api/orders');
   }
 
   getOrder(orderId: string): Observable<Order> {
-    return this.http.get<Order>(`/api/orders/${orderId}`);
+    return this.http.get<Order>(`api/orders/${orderId}`);
   }
 }

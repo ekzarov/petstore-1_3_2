@@ -12,25 +12,25 @@ export class CatalogApiService {
 
   getCategories(): Observable<CatalogCategory[]> {
     return this.http
-      .get<CatalogCategory[]>('/api/catalog/categories')
+      .get<CatalogCategory[]>('api/catalog/categories')
       .pipe(catchError(this.handleError));
   }
 
   getProductsByCategory(categoryId: string): Observable<CatalogProduct[]> {
     return this.http
-      .get<CatalogProduct[]>(`/api/catalog/categories/${categoryId}/products`)
+      .get<CatalogProduct[]>(`api/catalog/categories/${categoryId}/products`)
       .pipe(catchError(this.handleError));
   }
 
   getItemsByProduct(productId: string): Observable<CatalogItem[]> {
     return this.http
-      .get<CatalogItem[]>(`/api/catalog/products/${productId}/items`)
+      .get<CatalogItem[]>(`api/catalog/products/${productId}/items`)
       .pipe(catchError(this.handleError));
   }
 
   getItemById(itemId: string): Observable<CatalogItem> {
     return this.http
-      .get<CatalogItem>(`/api/catalog/items/${itemId}`)
+      .get<CatalogItem>(`api/catalog/items/${itemId}`)
       .pipe(catchError(this.handleError));
   }
 

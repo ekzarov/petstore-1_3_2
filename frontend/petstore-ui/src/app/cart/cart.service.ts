@@ -27,7 +27,7 @@ export class CartService {
   }
 
   load(): void {
-    this.http.get<Cart>('/api/cart').subscribe({
+    this.http.get<Cart>('api/cart').subscribe({
       next: (cart) => this.cartState.set(cart),
       error: () => this.cartState.set(EMPTY_CART)
     });
@@ -35,25 +35,25 @@ export class CartService {
 
   addItem(itemId: string): Observable<Cart> {
     return this.http
-      .post<Cart>('/api/cart/items', { itemId })
+      .post<Cart>('api/cart/items', { itemId })
       .pipe(tap((cart) => this.cartState.set(cart)));
   }
 
   setQuantity(itemId: string, quantity: number): Observable<Cart> {
     return this.http
-      .put<Cart>(`/api/cart/items/${itemId}`, { quantity })
+      .put<Cart>(`api/cart/items/${itemId}`, { quantity })
       .pipe(tap((cart) => this.cartState.set(cart)));
   }
 
   removeLine(itemId: string): Observable<Cart> {
     return this.http
-      .delete<Cart>(`/api/cart/items/${itemId}`)
+      .delete<Cart>(`api/cart/items/${itemId}`)
       .pipe(tap((cart) => this.cartState.set(cart)));
   }
 
   empty(): Observable<Cart> {
     return this.http
-      .delete<Cart>('/api/cart')
+      .delete<Cart>('api/cart')
       .pipe(tap((cart) => this.cartState.set(cart)));
   }
 }

@@ -13,7 +13,7 @@ export function getCartId(): string {
 }
 
 export const cartIdInterceptor: HttpInterceptorFn = (req, next) => {
-  if (!req.url.includes('/api/cart')) {
+  if (!req.url.includes('api/cart')) {
     return next(req);
   }
 

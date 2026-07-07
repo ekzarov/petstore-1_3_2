@@ -128,7 +128,7 @@ export class CheckoutComponent implements OnInit {
   ngOnInit(): void {
     this.cartService.load();
     // Prefill the shipping block from the account contact details.
-    this.http.get<Account>('/api/account').subscribe({
+    this.http.get<Account>('api/account').subscribe({
       next: (account) => {
         if (account.contact) {
           this.shipping = { ...account.contact };
